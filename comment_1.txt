@@ -1,0 +1,7 @@
+Honest numbers from a scripted demo session against the labeled demo knowledge base (18 passages): 24 questions, 19 answered with citations, 5 escalated to a human, 2 leads captured — a 79% resolution rate on demo data, not a production claim. The test suite is 62 tests, all passing, covering normalization, the TF-IDF math, ingestion, escalation rules, lead capture, analytics and the HTTP API.
+
+And the honest scope: this is a retrieval system with rules, not a trained language model. It does not understand language the way a large model does — and that is exactly why its answers stay grounded in cited source passages. For a small business whose support answers already exist in an FAQ, that trade is often the right one: grounded and auditable beats fluent and invented.
+
+If your business answers the same Arabic questions every day — hours, booking, prices, delivery — this is the shape of system I build. Message me and I will walk you through it.
+
+#Python #ArabicNLP #CustomerSupport #InformationRetrieval #TFIDF #SQLite #WebDevelopment #BuildInPublic

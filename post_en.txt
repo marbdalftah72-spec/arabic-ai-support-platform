@@ -1,0 +1,27 @@
+💬 I built an Arabic customer-support platform that answers from your own help content — with a citation on every sentence — or hands the conversation to a human. It never guesses.
+
+Most support bots fail in the worst possible way: they invent a price, a policy, or a delivery date with total confidence. I designed this platform around the opposite rule. Every factual sentence in an answer is copied from a retrieved knowledge-base passage and marked [1] or [2], with the source title and excerpt attached. If the knowledge base does not contain the answer, the system says so and escalates instead of improvising.
+
+What I built, end to end:
+
+📚 Knowledge-base ingestion — FAQ JSON, CSV, Markdown (headings become passage titles) and plain text, with sentence-aware chunking, overlap and hash-based deduplication.
+
+🔎 Retrieval from scratch — I wrote the TF-IDF index by hand: sublinear term frequency, smoothed inverse document frequency, L2-normalized sparse vectors and cosine ranking, with per-term score explanations so every ranking decision is auditable. Arabic normalization handles letter variants (أ إ آ → ا, ة → ه), diacritics, tatweel, Eastern-Arabic numerals (٩ → 9) and light stemming, so «ازاي أحجز موعد؟» and «كيف احجز موعدا» find the same passage.
+
+🧑‍🤝‍🧑 Human-escalation rules — explicit requests for a person, low retrieval confidence, sensitive topics (refunds, legal, medical emergencies), angry wording and repeated unanswered questions all route to a human queue with a reason and a priority. A medical emergency is urgent; a pricing question is not.
+
+🎯 Lead capture — pricing, booking, demo and purchase intents ask for a phone number or email. Contacts typed inside the message are extracted, validated and stored once per contact and intent, while the answer itself stays cited.
+
+📊 Analytics dashboard — resolution rate, escalation reasons, average confidence, leads by intent, satisfaction from feedback, daily volume, and my favorite report: knowledge-base gaps, the terms customers asked about that the KB could not answer, ranked. That list is literally your next help articles.
+
+🖥️ Arabic RTL admin UI and an embeddable chat widget — a dependency-free vanilla-JS bubble you can drop into any page, backed by a JSON API and SQLite persistence for passages, conversations, citations, leads, escalations and feedback.
+
+The whole platform is pure Python standard library plus HTML/CSS/JS. No external packages, no API keys, nothing to rent per message.
+
+Honest numbers from a scripted demo session against the labeled demo knowledge base (18 passages): 24 questions, 19 answered with citations, 5 escalated to a human, 2 leads captured — a 79% resolution rate on demo data, not a production claim. The test suite is 62 tests, all passing, covering normalization, the TF-IDF math, ingestion, escalation rules, lead capture, analytics and the HTTP API.
+
+And the honest scope: this is a retrieval system with rules, not a trained language model. It does not understand language the way a large model does — and that is exactly why its answers stay grounded in cited source passages. For a small business whose support answers already exist in an FAQ, that trade is often the right one: grounded and auditable beats fluent and invented.
+
+If your business answers the same Arabic questions every day — hours, booking, prices, delivery — this is the shape of system I build. Message me and I will walk you through it.
+
+#Python #ArabicNLP #CustomerSupport #InformationRetrieval #TFIDF #SQLite #WebDevelopment #BuildInPublic

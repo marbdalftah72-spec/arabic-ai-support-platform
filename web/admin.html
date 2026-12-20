@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة دعم العملاء — لوحة التحكم</title>
+<link rel="stylesheet" href="/web/styles.css"></head>
+<body>
+<header><h1>منصة دعم العملاء الذكية</h1>
+<p>إجابات من قاعدة المعرفة مع اقتباسات موثقة، تصعيد بشري عند الحاجة، والتقاط بيانات العملاء المحتملين.</p></header>
+<main>
+<section class="grid" id="kpis"></section>
+<section class="card"><h2>اختبر المساعد</h2>
+<div class="row"><input id="q" placeholder="مثال: ما مواعيد العمل؟ أو ازاي أحجز موعد؟">
+<button onclick="ask()">اسأل</button></div>
+<p id="answer" class="muted">الإجابة هتظهر هنا مع مصادرها.</p><div id="cites"></div></section>
+<section class="grid">
+<div class="card"><h2>نسبة الحل بدون تصعيد</h2><div class="bar"><i id="resbar"></i></div>
+<p id="restext" class="muted"></p></div>
+<div class="card"><h2>أسباب التصعيد</h2><div id="reasons"></div></div>
+<div class="card"><h2>فجوات قاعدة المعرفة</h2><div id="gaps"></div></div>
+</section>
+<section class="card"><h2>إضافة محتوى لقاعدة المعرفة</h2>
+<p class="muted">الصق أسئلة شائعة بصيغة JSON أو مستند Markdown أو نص عادي، وسيتم تقسيمه وفهرسته فورًا.</p>
+<textarea id="ingest" rows="6" placeholder="# الشحن&#10;التوصيل خلال يومي عمل..."></textarea>
+<p><button onclick="ingest()">فهرسة المحتوى</button> <span id="ingestmsg" class="muted"></span></p></section>
+<section class="card"><h2>العملاء المحتملون</h2><div id="leads"></div></section>
+<section class="card"><h2>طلبات التصعيد للبشر</h2><div id="esc"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function load(){
+ const a=await(await fetch('/api/analytics')).json();
+ const k=[['مقاطع معرفة',a.passages],['محادثات',a.conversations],['أسئلة',a.questions],
+ ['تم حلها',a.answered],['صُعّدت لبشري',a.escalated],['عملاء محتملون',a.leads]];
+ $('kpis').innerHTML=k.map(x=>`<div class="card"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ $('resbar').style.width=(a.resolution_rate*100)+'%';
+ $('restext').textContent=`${Math.round(a.resolution_rate*100)}% من الأسئلة اتجاوبت من قاعدة المعرفة — متوسط الثقة ${a.avg_confidence}`;
+ $('reasons').innerHTML=Object.entries(a.escalation_reasons).map(([k,v])=>`<p><span class="badge">${k}</span> ${v}</p>`).join('')||'<p class="muted">لا تصعيدات بعد</p>';
+ $('gaps').innerHTML=a.kb_gap_terms.map(([k,v])=>`<p><span class="badge">${k}</span> ${v}</p>`).join('')||'<p class="muted">لا فجوات مسجلة</p>';
+ const leads=await(await fetch('/api/leads')).json();
+ $('leads').innerHTML=leads.leads.length?`<table><tr><th>التواصل</th><th>النية</th><th>ملحوظة</th></tr>${leads.leads.map(l=>`<tr><td dir="ltr">${l.contact}</td><td>${l.intent}</td><td>${l.note||''}</td></tr>`).join('')}</table>`:'<p class="muted">لا عملاء محتملين بعد — جرّب تسأل عن الأسعار وتسيب رقمك.</p>';
+ const esc=await(await fetch('/api/escalations')).json();
+ $('esc').innerHTML=esc.escalations.length?`<table><tr><th>السبب</th><th>الأولوية</th><th>الحالة</th></tr>${esc.escalations.map(e=>`<tr><td>${e.reason}</td><td>${e.priority}</td><td>${e.status}</td></tr>`).join('')}</table>`:'<p class="muted">لا طلبات تصعيد</p>';
+}
+async function ask(){
+ const q=$('q').value.trim(); if(!q)return;
+ const r=await(await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({question:q,session_id:'admin-test'})})).json();
+ $('answer').textContent=`[${r.decision} · ثقة ${r.confidence}] ${r.text}`;
+ $('cites').innerHTML=r.citations.map(c=>`<div class="cite">[${c.marker}] ${c.title} — ${c.source}<br>${c.excerpt}</div>`).join('');
+ load();
+}
+async function ingest(){
+ const content=$('ingest').value.trim(); if(!content)return;
+ const name=content.trim().startsWith('{')||content.trim().startsWith('[')?'faq.json':'document.md';
+ const r=await(await fetch('/api/ingest',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({content,filename:name})})).json();
+ $('ingestmsg').textContent=r.error||`تمت فهرسة ${r.added} مقطع جديد — الإجمالي ${r.total_passages}`;
+ load();
+}
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+load();
+</script></body></html>
