@@ -81,3 +81,12 @@ web/             RTL admin UI, widget demo page, widget.js, styles
 data/demo_kb.json  labeled demo knowledge base (18 entries)
 tests/           62 unit/integration tests
 ```
+
+
+## 🖼️ Project Snapshot
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:11998e,100:38ef7d&height=160&section=header&text=Arabic%20AI%20Support%20Platform&fontSize=36&fontColor=ffffff&animation=fadeIn" alt="Arabic AI Support Platform cover" width="100%"/></p>
+
+<p align="center"><a href="https://github.com/marbdalftah72-spec/arabic-ai-support-platform"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=arabic-ai-support-platform&theme=tokyonight&hide_border=true" alt="Arabic AI Support Platform card"/></a></p>
+
+<p align="center"><a href="https://marbdalftah72-spec.github.io/portfolio/">🌐 Portfolio</a> · <a href="https://github.com/marbdalftah72-spec">GitHub Profile</a></p>
