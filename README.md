@@ -90,3 +90,9 @@ tests/           62 unit/integration tests
 <p align="center"><a href="https://github.com/marbdalftah72-spec/arabic-ai-support-platform"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=arabic-ai-support-platform&theme=tokyonight&hide_border=true" alt="Arabic AI Support Platform card"/></a></p>
 
 <p align="center"><a href="https://marbdalftah72-spec.github.io/portfolio/">🌐 Portfolio</a> · <a href="https://github.com/marbdalftah72-spec">GitHub Profile</a></p>
+
+## More projects
+
+- [ele261-workbench](https://github.com/marbdalftah72-spec/ele261-workbench) — industrial defect-detection workbench: image processing, dataset protocol, preprocessing and unified evaluation ([live site](https://marbdalftah72-spec.github.io/ele261-workbench/)).
+- [inventory-optimization-rl](https://github.com/marbdalftah72-spec/inventory-optimization-rl) — warehouse inventory optimization with tabular Q-learning, DQN and PPO, benchmarked against base-stock policies.
+- [portfolio](https://github.com/marbdalftah72-spec/portfolio) — portfolio site repository; live site: [marbdalftah72-spec.github.io/portfolio](https://marbdalftah72-spec.github.io/portfolio/).
