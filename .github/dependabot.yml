@@ -1,0 +1,20 @@
+# Dependabot configuration.
+#
+# This project is pure Python (standard library only): there is no pip
+# manifest to update, and pre-commit hook pins are updated with
+# `pre-commit autoupdate` (see .pre-commit-config.yaml).
+#
+# The entry below is preparation for GitHub Actions: once workflow files
+# exist under .github/workflows/, Dependabot will propose weekly updates
+# for the actions they pin, so CI actions never silently go stale.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "github-actions"
