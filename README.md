@@ -96,3 +96,17 @@ tests/           62 unit/integration tests
 - [ele261-workbench](https://github.com/marbdalftah72-spec/ele261-workbench) — industrial defect-detection workbench: image processing, dataset protocol, preprocessing and unified evaluation ([live site](https://marbdalftah72-spec.github.io/ele261-workbench/)).
 - [inventory-optimization-rl](https://github.com/marbdalftah72-spec/inventory-optimization-rl) — warehouse inventory optimization with tabular Q-learning, DQN and PPO, benchmarked against base-stock policies.
 - [portfolio](https://github.com/marbdalftah72-spec/portfolio) — portfolio site repository; live site: [marbdalftah72-spec.github.io/portfolio](https://marbdalftah72-spec.github.io/portfolio/).
+
+## Documentation and examples
+
+- [Architecture](docs/ARCHITECTURE.md) — request flow, module map with
+  measured line counts, design decisions, and honest limits.
+- `examples/quickstart.py` — build an engine from in-memory passages and
+  ask Arabic and English questions, printing decisions and citations:
+  `python3 examples/quickstart.py`
+- `examples/ingest_markdown.py` — Markdown headings become passage titles,
+  then the ingested passages answer a question:
+  `python3 examples/ingest_markdown.py`
+- `tests/test_examples.py` — 5 tests pinning the examples' documented
+  behaviour, bringing the suite to 67 tests:
+  `python3 -m unittest discover -s tests`
