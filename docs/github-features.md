@@ -6,7 +6,7 @@ Arabic customer-support platform in pure Python: TF-IDF retrieval, cited answers
 
 | Feature | Logo | What is set up in this repository | Link |
 |---|---|---|---|
-| Actions | ![GitHub](https://img.shields.io/badge/GitHub-Actions-2088FF?logo=githubactions&logoColor=white) | Automated check on every push and pull request to `main`, plus manual runs | [Actions](https://github.com/marbdalftah72-spec/arabic-ai-support-platform/actions) |
+| Actions | ![GitHub](https://img.shields.io/badge/GitHub-Actions-2088FF?logo=githubactions&logoColor=white) | CI workflow defined (syntax/health check on push and pull request to `main`, plus manual runs); committing the workflow file requires the workflows permission on the connected GitHub App | [Actions](https://github.com/marbdalftah72-spec/arabic-ai-support-platform/actions) |
 | Issues | ![GitHub](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white) | Structured bug-report and feature-request forms with a Discussions contact link | [Issues](https://github.com/marbdalftah72-spec/arabic-ai-support-platform/issues) |
 | Pull requests | ![GitHub](https://img.shields.io/badge/GitHub-Pull%20Requests-8250DF?logo=github&logoColor=white) | Pull-request template with summary, change type, and verification checklist | [Pull requests](https://github.com/marbdalftah72-spec/arabic-ai-support-platform/pulls) |
 | Discussions | ![GitHub](https://img.shields.io/badge/GitHub-Discussions-1F883D?logo=github&logoColor=white) | Discussion forms for General, Ideas, and Q&A categories | [Discussions](https://github.com/marbdalftah72-spec/arabic-ai-support-platform/discussions) |
