@@ -118,3 +118,33 @@ tests/           62 unit/integration tests
   <a href="https://github.com/marbdalftah72-spec/inventory-optimization-rl"><img src="https://img.shields.io/badge/inventory--optimization--rl-Reinforcement%20Learning-8B5CF6?style=for-the-badge&logo=numpy&logoColor=white" alt="inventory-optimization-rl — reinforcement learning"/></a>
   <a href="https://github.com/marbdalftah72-spec/portfolio"><img src="https://img.shields.io/badge/portfolio-GitHub%20Pages-06B6D4?style=for-the-badge&logo=githubpages&logoColor=white" alt="portfolio — GitHub Pages"/></a>
 </p>
+
+## API at a glance
+
+Starting the server with `python3 -m support_platform.cli serve` exposes
+the JSON API below on `http://127.0.0.1:8765/` by default. Every route
+here is implemented in `support_platform/server.py`; request and
+response field names are copied from that file.
+
+| Method | Endpoint | What it does |
+|---|---|---|
+| `GET` | `/health` | Returns `{"ok": true, "passages": <count>}` — a quick check that the server is up and how many knowledge-base passages are loaded. |
+| `GET` | `/api/analytics` | Dashboard metrics: resolution and escalation rates and reasons, average confidence, leads by intent, satisfaction, daily volume, and the knowledge-base gap report. |
+| `GET` | `/api/leads` | Captured leads under a `leads` key. |
+| `GET` | `/api/escalations` | The human-escalation queue under an `escalations` key. |
+| `GET` | `/api/passages` | Ingested passages under a `passages` key; each item carries `id`, `title`, `source`, and `text`. |
+| `POST` | `/api/ask` | Ask a question. JSON body: `question` (required), plus optional `session_id`, `channel`, and `name`. Returns `text`, `confidence`, `decision`, `reasons`, `intent`, `language`, `lead_captured`, `ask_for_contact`, `priority`, `message_id`, and `citations`. An empty question returns HTTP 400 with `{"error": "question is required"}`. |
+| `POST` | `/api/ingest` | Ingest content. JSON body: `content` (required) and optional `filename` (defaults to `document.txt`, which also selects the parser). Returns `parsed`, `added`, and `total_passages`. Empty content returns HTTP 400. |
+| `POST` | `/api/feedback` | Record feedback with `message_id` and `helpful`; returns `{"ok": true}`. |
+
+Ask a question from the terminal once the server is running:
+
+```bash
+curl -s http://127.0.0.1:8765/api/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question": "ما مواعيد العمل؟"}'
+```
+
+The reply's `citations` list names the source passage behind every
+factual sentence; when the knowledge base cannot answer, `decision`
+routes the conversation to the human queue instead of inventing one.
