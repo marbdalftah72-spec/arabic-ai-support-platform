@@ -110,3 +110,11 @@ tests/           62 unit/integration tests
 - `tests/test_examples.py` — 5 tests pinning the examples' documented
   behaviour, bringing the suite to 67 tests:
   `python3 -m unittest discover -s tests`
+
+## ⭐ Featured projects
+
+<p align="center">
+  <a href="https://github.com/marbdalftah72-spec/ele261-workbench"><img src="https://img.shields.io/badge/ele261--workbench-Image%20Processing-11998e?style=for-the-badge&logo=python&logoColor=white" alt="ele261-workbench — image processing"/></a>
+  <a href="https://github.com/marbdalftah72-spec/inventory-optimization-rl"><img src="https://img.shields.io/badge/inventory--optimization--rl-Reinforcement%20Learning-8B5CF6?style=for-the-badge&logo=numpy&logoColor=white" alt="inventory-optimization-rl — reinforcement learning"/></a>
+  <a href="https://github.com/marbdalftah72-spec/portfolio"><img src="https://img.shields.io/badge/portfolio-GitHub%20Pages-06B6D4?style=for-the-badge&logo=githubpages&logoColor=white" alt="portfolio — GitHub Pages"/></a>
+</p>
